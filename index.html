@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data Cleaning Tool</title>
+<style>body{font-family:Arial;padding:15px}textarea{width:95%;height:120px;padding:10px}button{padding:10px 20px;background:green;color:white;border:none;border-radius:8px}pre{background:#f0f0f0;padding:10px}</style></head>
+<body>
+<h2>🧹 Medicine Data Cleaning & Report Tool</h2>
+<p>Live Demo of Python Tool - Same logic in JavaScript</p>
+<h3>Paste Messy CSV:</h3>
+<textarea id="in">name,price,expiry
+crocin,Rs. 20,2026-06-10
+CROCIN,20,2026-06-10
+dolo,,2025-12-01
+paracetamol,Rs. 30,2026-01-20</textarea><br>
+<button onclick="clean()">Clean Data</button>
+<h3>Cleaned Report:</h3>
+<pre id="out">Press Clean Data</pre>
+<script>
+function clean(){
+ let lines=document.getElementById("in").value.trim().split("\n");
+ let seen=new Set(), cleaned=[], expired=0, soon=0;
+ for(let i=1;i<lines.length;i++){
+   let p=lines[i].split(",");
+   let name=p[0].trim().toLowerCase(); if(!name||seen.has(name)) continue; seen.add(name);
+   let price=(p[1]||"0").replace("Rs.","").trim()||"0";
+   let expiry=p[2]||"";
+   if(expiry.includes("2025")) expired++;
+   if(expiry.includes("2026-01")) soon++;
+   cleaned.push(name+" , "+price+" , "+expiry);
+ }
+ document.getElementById("out").innerText = "Total before: "+(lines.length-1)+"\nTotal after: "+cleaned.length+"\nDuplicates removed: "+(lines.length-1-cleaned.length)+"\nExpired: "+expired+"\nExpiring Soon: "+soon+"\n\nCleaned Data:\n"+cleaned.join("\n");
+}
+</script>
+</body></html>
